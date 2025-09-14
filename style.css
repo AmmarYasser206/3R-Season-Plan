@@ -1,0 +1,130 @@
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Poppins",sans-serif; background:#0d0d0d; color:#fff; overflow-x:hidden; transition:background 0.3s, color 0.3s; }
+
+/* Intro Screen */
+.intro { position:fixed; top:0; left:0; width:100%; height:100%; background:#0d0d0d; display:flex; align-items:center; justify-content:center; z-index:9999; }
+.intro-logo { font-size:4rem; color:#ff6600; opacity:0; animation:introZoom 2.5s ease forwards; }
+@keyframes introZoom { 0%{opacity:0;transform:scale(0.5) rotate(-10deg);} 50%{opacity:1;transform:scale(1.2) rotate(5deg);} 100%{opacity:1;transform:scale(1) rotate(0deg);} }
+
+/* Navbar */
+.navbar { position:fixed; top:0; left:0; width:100%; background:rgba(0,0,0,0.6); padding:15px 40px; display:flex; justify-content:space-between; align-items:center; z-index:1000; transition:background 0.3s; }
+.logo { font-size:1.5rem; font-weight:700; color:#ff6600; }
+.navbar ul { list-style:none; display:flex; gap:20px; }
+.navbar a { text-decoration:none; color:#fff; transition:color 0.3s ease; }
+.navbar a:hover { color:#ff6600; }
+.burger { display:none; flex-direction:column; cursor:pointer; gap:5px; }
+.burger span { width:25px; height:3px; background:#fff; border-radius:2px; }
+
+/* Hero */
+.hero { position:relative; height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; }
+#particles-js { position:absolute; top:0; left:0; width:100%; height:100%; z-index:0; }
+.hero-content { position:relative; z-index:1; }
+.hero-content .logo-text { font-size:3rem; color:#fff; margin-bottom:15px; opacity:0; animation:fadeInDown 1.5s ease forwards 2.5s; }
+.hero-content p { font-size:1.3rem; margin-bottom:25px; color:#ff6600; opacity:0; animation:fadeInUp 1.5s ease forwards 3s; }
+.btn { display:inline-block; padding:12px 30px; background:#ff6600; color:#fff; text-decoration:none; border-radius:30px; font-weight:bold; transition:transform 0.3s, background 0.3s; opacity:0; animation:fadeIn 1.5s ease forwards 3.5s; }
+.btn:hover { background:#e65c00; transform:scale(1.05); }
+
+/* Animations */
+@keyframes fadeInDown { from{opacity:0;transform:translateY(-40px);} to{opacity:1;transform:translateY(0);} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(40px);} to{opacity:1;transform:translateY(0);} }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+/* Sections */
+.section { padding:100px 20px; text-align:center; }
+.section-title { font-size:2rem; color:#ff6600; margin-bottom:20px; }
+.section-text { max-width:800px; margin:0 auto; line-height:1.7; }
+.highlight { color:#ff6600; }
+
+/* Team Structure */
+.team-structure { display:flex; flex-direction:column; align-items:center; gap:20px; }
+.members-heading { font-weight:700; font-size:1.2rem; color:#ffa500; margin:10px 0; text-shadow:0 0 6px #ff6600; }
+
+/* Hierarchy levels */
+.level { font-weight:700; margin:5px 0; padding:8px 20px; border-radius:10px; text-align:center; transition: all 0.3s ease; }
+.level.supervisor { font-size:1.4rem; color:#fff9c4; background:#222; box-shadow:0 0 15px #fff9c4; transform:scale(1.1); }
+.level.advisor { font-size:1.3rem; color:#b3e5fc; background:#222; box-shadow:0 0 12px #b3e5fc; transform:scale(1.05); }
+.level.president { font-size:1.2rem; color:#ffd180; background:#222; box-shadow:0 0 10px #ffd180; transform:scale(1); }
+
+/* Highboard boxes */
+.level.highboard { display:flex; gap:15px; flex-wrap:wrap; justify-content:center; }
+.level.highboard .board-member-box {
+  font-size:1rem;
+  background:#222;
+  border:2px solid #ff6600;
+  padding:12px 16px;
+  border-radius:10px;
+  box-shadow:0 0 8px #ff6600;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+  cursor:pointer;
+}
+.level.highboard .board-member-box:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 18px #ff6600;
+  background:#111;
+}
+
+/* Subteams */
+.subteams { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-top:15px; }
+.subteam { background:#222; border:2px solid #ff6600; border-radius:10px; padding:15px; min-width:180px; text-align:center; transition:transform 0.3s, box-shadow 0.3s, font-size 0.3s; font-size:0.95rem; box-shadow:0 0 8px #ff6600; }
+.subteam:hover { transform:scale(1.05); box-shadow:0 0 15px #ff6600; }
+.subteam-name { font-weight:700; margin-bottom:10px; }
+.members-list { list-style:none; margin-bottom:10px; }
+.members-list li { margin:5px 0; }
+.members-count { font-size:0.85rem; color:#aaa; }
+
+/* Tables */
+table { width:100%; border-collapse:collapse; margin:20px 0; }
+th, td { border:1px solid #ff6600; padding:8px; text-align:center; }
+th { background:#222; color:#ff6600; }
+td { background:#111; color:#fff; }
+
+/* Footer */
+.footer { background:#111; padding:15px; text-align:center; color:#aaa; font-size:0.9rem; }
+
+/* Reveal Animations */
+.reveal { opacity:0; transform:translateY(40px); transition:all 0.8s ease; }
+.reveal.active { opacity:1; transform:translateY(0); }
+
+/* Responsive */
+@media(max-width:768px) {
+  .subteams { flex-direction:column; gap:15px; }
+  .level.highboard { flex-wrap:wrap; gap:10px; }
+  .hero-content .logo-text { font-size:2.2rem; }
+  .hero-content p { font-size:1rem; }
+  .btn { padding:10px 20px; }
+  .navbar ul { flex-direction:column; background:rgba(0,0,0,0.8); position:fixed; top:60px; right:-100%; width:200px; transition:right 0.3s; padding:20px; border-radius:0 0 0 10px; }
+  .navbar ul.show { right:0; }
+  .burger { display:flex; }
+}
+@media(max-width:480px) {
+  .hero-content .logo-text { font-size:1.8rem; }
+  .hero-content p { font-size:0.9rem; }
+  .btn { padding:8px 15px; font-size:0.9rem; }
+  .section-title { font-size:1.5rem; }
+  .section-text { font-size:0.9rem; }
+  .level.supervisor { font-size:1.1rem; }
+  .level.advisor { font-size:1rem; }
+  .level.president { font-size:0.95rem; }
+  .level.highboard .board-member-box { font-size:0.85rem; padding:6px 10px; }
+  .subteam { min-width:150px; padding:10px; font-size:0.85rem; }
+  .subteam-name { font-size:0.9rem; }
+  .members-count { font-size:0.75rem; }
+}
+@media(max-width:320px) {
+  .navbar { padding:10px 20px; }
+  .logo { font-size:1.2rem; }
+  .burger span { width:20px; height:2.5px; }
+}
+
+/* Dark mode */
+body.dark-mode { background:#111; color:#eee; }
+body.dark-mode .hero-content p, body.dark-mode .btn { color:#ffa500; }
+body.dark-mode .navbar { background:rgba(20,20,20,0.8); }
+body.dark-mode .navbar a { color:#eee; }
+body.dark-mode .navbar a:hover { color:#ffa500; }
+body.dark-mode .level { background:#333; box-shadow:none; }
+body.dark-mode .level.supervisor { box-shadow:0 0 15px #fff9c4; }
+body.dark-mode .level.advisor { box-shadow:0 0 12px #b3e5fc; }
+body.dark-mode .level.president { box-shadow:0 0 10px #ffd 180; }
+body.dark-mode .level.highboard .board-member-box { background:#333; border-color:#ffa500; box-shadow:0 0 8px #ffa500; }
